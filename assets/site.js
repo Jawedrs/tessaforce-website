@@ -234,9 +234,10 @@ if(mm){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open')){set(false);b.focus()}});
 }
 
-/* forms: validate, then show an honest status (no inbox connected yet) */
+/* forms: validate, then POST to the PHP mail handler at /mail-handler.php */
 document.querySelectorAll('form[data-form]').forEach(f=>{
  const err=f.querySelector('.err'),done=f.parentElement.querySelector('.done');
+ const btn=f.querySelector('button[type=submit]');
  f.addEventListener('submit',e=>{
   e.preventDefault();
   const miss=[...f.querySelectorAll('[required]')].filter(i=>!i.value.trim());
@@ -244,9 +245,23 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const em=f.querySelector('input[type=email]');
   if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){err.textContent='Enter an email address like name@company.com.';em.setAttribute('aria-invalid','true');em.setAttribute('aria-describedby',err.id);em.focus();return}
   err.textContent='';
-  const n=f.querySelector('[name=name]');
-  const fn=n?n.value.trim().split(' ')[0]:'';done.querySelector('.who').textContent=fn?' '+fn:'';
-  f.style.display='none';done.classList.add('on');done.focus();
+  if(btn){btn.disabled=true;btn.dataset.label=btn.dataset.label||btn.textContent;btn.textContent='Sending…'}
+  fetch('/mail-handler.php',{method:'POST',body:new FormData(f)})
+   .then(r=>r.json().catch(()=>({success:false})).then(j=>({ok:r.ok,j})))
+   .then(({ok,j})=>{
+    if(ok&&j.success){
+     const n=f.querySelector('[name=name]');
+     const fn=n?n.value.trim().split(' ')[0]:'';
+     if(done){done.querySelector('.who').textContent=fn?' '+fn:'';f.style.display='none';done.classList.add('on');done.focus()}
+    } else {
+     err.textContent=(j&&j.error)||'Something went wrong sending this. Please email us at enquiry@tessaforce.com instead.';
+     if(btn){btn.disabled=false;btn.textContent=btn.dataset.label}
+    }
+   })
+   .catch(()=>{
+    err.textContent='Something went wrong sending this. Please email us at enquiry@tessaforce.com instead.';
+    if(btn){btn.disabled=false;btn.textContent=btn.dataset.label}
+   });
  });
  f.addEventListener('input',e=>{if(e.target.style){e.target.style.borderColor='';e.target.removeAttribute('aria-invalid')}});
 });

@@ -408,3 +408,4 @@ footer.site h3{color:#fff;margin-bottom:12px;font-size:16px}
 @media(max-width:860px){.ctaglobe{right:-18%;width:70vw;opacity:.5}}
 @media(max-width:640px){.ctaglobe{top:auto;bottom:-60px;right:-120px;width:320px;height:320px;opacity:.45}}
 @media(min-width:1081px){.ctaglobe{width:min(380px,27vw);right:-1%}}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
