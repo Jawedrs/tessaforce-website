@@ -1,0 +1,3 @@
+<Files "_mail-secrets.php">
+Require all denied
+</Files>
