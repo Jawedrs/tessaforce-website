@@ -220,9 +220,8 @@ const nav=document.querySelector('.nav'),burger=document.querySelector('.burger'
 burger&&burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'✕':'☰'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav&&nav.classList.contains('open')){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='☰';burger.focus()}});
 
-/* mega menu */
-const mm=document.querySelector('.has-mega');
-if(mm){
+/* mega menu (there can be more than one: About and Services) */
+document.querySelectorAll('.has-mega').forEach(mm=>{
  const b=mm.querySelector('button');
  const set=o=>{mm.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
  b.addEventListener('click',e=>{e.stopPropagation();set(!mm.classList.contains('open'))});
@@ -232,7 +231,7 @@ if(mm){
  document.addEventListener('click',e=>{if(!mm.contains(e.target))set(false)});
  mm.addEventListener('focusout',e=>{if(!mm.contains(e.relatedTarget))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open')){set(false);b.focus()}});
-}
+});
 
 /* forms: validate, then POST to the PHP mail handler at /mail-handler.php */
 document.querySelectorAll('form[data-form]').forEach(f=>{
