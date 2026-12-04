@@ -1,7 +1,8 @@
 <?php
 // TessaForce website form handler: contact, hire-developers and job-application
-// forms all POST here. No external services or dependencies — uses PHP's
-// built-in mail() function. Lives at the site root (same place as index.html).
+// forms all POST here. Sends via authenticated SMTP (Hostinger mailbox) so the
+// message passes SPF/DKIM and lands in the inbox, not spam. Falls back to PHP's
+// built-in mail() if the SMTP credentials file isn't present on the server.
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -15,13 +16,11 @@ $SITE_DOMAIN = 'tessaforce.com';
 
 function field($name, $max = 5000) {
     $v = isset($_POST[$name]) ? trim((string) $_POST[$name]) : '';
-    // Strip header-injection attempts (CR/LF).
     $v = str_replace(["\r", "\n"], ' ', $v);
     return mb_substr($v, 0, $max);
 }
 
-// Honeypot: a hidden field real visitors never fill in. If a bot fills it,
-// pretend success and send nothing.
+// Honeypot: a hidden field real visitors never fill in.
 if (field('company_site') !== '') {
     echo json_encode(['success' => true]);
     exit;
@@ -56,20 +55,17 @@ foreach ($_POST as $key => $raw) {
 $body = 'New ' . ($kind !== '' ? $kind : 'website') . " submission from tessaforce.com\n\n"
       . "Name: $name\nEmail: $email\n" . implode("\n", $lines) . "\n";
 
-$subject  = '[TessaForce site] ' . ($kind !== '' ? $kind : 'New enquiry') . ' from ' . $name;
-$boundary = md5((string) microtime());
+$subject = '[TessaForce site] ' . ($kind !== '' ? $kind : 'New enquiry') . ' from ' . $name;
 
-$headers  = "From: TessaForce Website <website@$SITE_DOMAIN>\r\n";
-$headers .= 'Reply-To: ' . str_replace(["\r", "\n"], '', "$name <$email>") . "\r\n";
-$headers .= "MIME-Version: 1.0\r\n";
-
+// ---- build the attachment (if any) ----
 $hasFile = isset($_FILES['cv']) && $_FILES['cv']['error'] === UPLOAD_ERR_OK;
+$attachment = null; // ['filename' => .., 'base64' => ..]
 
 if ($hasFile) {
-    $file    = $_FILES['cv'];
+    $file = $_FILES['cv'];
     $maxBytes = 8 * 1024 * 1024; // 8MB
-    $ext     = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-    $okExt   = in_array($ext, ['pdf', 'doc', 'docx'], true);
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    $okExt = in_array($ext, ['pdf', 'doc', 'docx'], true);
 
     if ($file['size'] > $maxBytes || !$okExt) {
         http_response_code(422);
@@ -77,28 +73,115 @@ if ($hasFile) {
         exit;
     }
 
-    $fileContent   = file_get_contents($file['tmp_name']);
-    $fileEncoded   = chunk_split(base64_encode($fileContent));
-    $safeFilename  = preg_replace('/[^A-Za-z0-9._-]/', '_', $file['name']);
-
-    $headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
-
-    $message  = "--$boundary\r\n";
-    $message .= "Content-Type: text/plain; charset=UTF-8\r\n";
-    $message .= "Content-Transfer-Encoding: 7bit\r\n\r\n";
-    $message .= $body . "\r\n";
-    $message .= "--$boundary\r\n";
-    $message .= "Content-Type: application/octet-stream; name=\"$safeFilename\"\r\n";
-    $message .= "Content-Transfer-Encoding: base64\r\n";
-    $message .= "Content-Disposition: attachment; filename=\"$safeFilename\"\r\n\r\n";
-    $message .= $fileEncoded . "\r\n";
-    $message .= "--$boundary--";
-} else {
-    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-    $message  = $body;
+    $attachment = [
+        'filename' => preg_replace('/[^A-Za-z0-9._-]/', '_', $file['name']),
+        'base64'   => chunk_split(base64_encode(file_get_contents($file['tmp_name']))),
+    ];
 }
 
-$sent = @mail($TO, $subject, $message, $headers);
+// ---- build the raw RFC 5322 message ----
+function buildMessage($to, $fromAddr, $replyName, $replyEmail, $subject, $body, $attachment) {
+    $boundary = 'tf_' . md5((string) microtime());
+    $date = date('r');
+    $msgId = '<' . md5(uniqid('', true)) . '@tessaforce.com>';
+
+    $headers = "Date: $date\r\n";
+    $headers .= "Message-ID: $msgId\r\n";
+    $headers .= "From: TessaForce Website <$fromAddr>\r\n";
+    $headers .= "To: <$to>\r\n";
+    $headers .= 'Reply-To: ' . str_replace(["\r", "\n"], '', "$replyName <$replyEmail>") . "\r\n";
+    $headers .= "Subject: $subject\r\n";
+    $headers .= "MIME-Version: 1.0\r\n";
+
+    if ($attachment) {
+        $headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n\r\n";
+        $msg  = "--$boundary\r\n";
+        $msg .= "Content-Type: text/plain; charset=UTF-8\r\n";
+        $msg .= "Content-Transfer-Encoding: 7bit\r\n\r\n";
+        $msg .= $body . "\r\n";
+        $msg .= "--$boundary\r\n";
+        $msg .= "Content-Type: application/octet-stream; name=\"{$attachment['filename']}\"\r\n";
+        $msg .= "Content-Transfer-Encoding: base64\r\n";
+        $msg .= "Content-Disposition: attachment; filename=\"{$attachment['filename']}\"\r\n\r\n";
+        $msg .= $attachment['base64'] . "\r\n";
+        $msg .= "--$boundary--\r\n";
+    } else {
+        $headers .= "Content-Type: text/plain; charset=UTF-8\r\n\r\n";
+        $msg = $body . "\r\n";
+    }
+    return $headers . $msg;
+}
+
+$raw = buildMessage($TO, $TO, $name, $email, $subject, $body, $attachment);
+$raw = preg_replace('/\r\n|\r|\n/', "\r\n", $raw); // normalize to CRLF throughout, as SMTP expects
+
+// ---- try SMTP first (if credentials are present on the server) ----
+function smtpRead($conn) {
+    $data = '';
+    while ($line = fgets($conn, 515)) {
+        $data .= $line;
+        if (isset($line[3]) && $line[3] === ' ') break; // last line of a (possibly multi-line) reply
+    }
+    return $data;
+}
+function smtpSend($conn, $cmd) {
+    fwrite($conn, $cmd . "\r\n");
+    return smtpRead($conn);
+}
+
+function sendViaSmtp($cfg, $to, $raw) {
+    $errno = 0; $errstr = '';
+    $conn = @stream_socket_client(
+        "ssl://{$cfg['host']}:{$cfg['port']}", $errno, $errstr, 15,
+        STREAM_CLIENT_CONNECT, stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]])
+    );
+    if (!$conn) return false;
+    stream_set_timeout($conn, 15);
+
+    $greet = smtpRead($conn);
+    if (strpos($greet, '220') !== 0) { fclose($conn); return false; }
+
+    if (strpos(smtpSend($conn, 'EHLO ' . $cfg['ehlo']), '250') === false) { fclose($conn); return false; }
+    if (strpos(smtpSend($conn, 'AUTH LOGIN'), '334') === false) { fclose($conn); return false; }
+    if (strpos(smtpSend($conn, base64_encode($cfg['user'])), '334') === false) { fclose($conn); return false; }
+    if (strpos(smtpSend($conn, base64_encode($cfg['pass'])), '235') === false) { fclose($conn); return false; }
+    if (strpos(smtpSend($conn, 'MAIL FROM:<' . $cfg['user'] . '>'), '250') === false) { fclose($conn); return false; }
+    if (strpos(smtpSend($conn, 'RCPT TO:<' . $to . '>'), '25') === false) { fclose($conn); return false; }
+    if (strpos(smtpSend($conn, 'DATA'), '354') === false) { fclose($conn); return false; }
+
+    // Dot-stuff lines that start with a period, per RFC 5321.
+    $stuffed = preg_replace('/\n\./', "\n..", "\n" . $raw);
+    $stuffed = substr($stuffed, 1);
+    $resp = smtpSend($conn, $stuffed . "\r\n.");
+    $ok = strpos($resp, '250') === 0 || strpos($resp, "\r\n250") !== false;
+
+    smtpSend($conn, 'QUIT');
+    fclose($conn);
+    return $ok;
+}
+
+$sent = false;
+$cfgFile = __DIR__ . '/_mail-secrets.php';
+if (is_readable($cfgFile)) {
+    $cfg = include $cfgFile;
+    if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) {
+        $cfg['ehlo'] = $SITE_DOMAIN;
+        $sent = sendViaSmtp($cfg, $TO, $raw);
+    }
+}
+
+if (!$sent) {
+    // Fall back to local mail() so the form still works even if SMTP creds
+    // are missing or the SMTP attempt failed, just with weaker deliverability.
+    $parts = explode("\r\n\r\n", $raw, 2);
+    $headerLines = explode("\r\n", $parts[0]);
+    $fallbackHeaders = '';
+    foreach ($headerLines as $hl) {
+        if (stripos($hl, 'Subject:') === 0 || stripos($hl, 'To:') === 0) continue;
+        $fallbackHeaders .= $hl . "\r\n";
+    }
+    $sent = @mail($TO, $subject, $parts[1] ?? $body, $fallbackHeaders);
+}
 
 if ($sent) {
     echo json_encode(['success' => true]);
