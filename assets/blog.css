@@ -68,8 +68,8 @@
 .toc .side .btn{min-height:42px;padding:0 18px;font-size:15px}
 
 /* cards */
-.postgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.postgrid.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.postgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.postgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 24px 50px -38px rgba(13,22,80,.55);transition:transform .2s,box-shadow .2s}
 .pcard:hover{transform:translateY(-3px);box-shadow:0 36px 64px -36px rgba(13,22,80,.6)}
 .pcard .art{position:relative;height:140px;overflow:hidden;background:radial-gradient(320px 180px at 85% 20%,#2f4bff 0%,rgba(47,75,255,0) 70%),linear-gradient(150deg,#14207a,var(--deep) 75%)}
