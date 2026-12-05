@@ -453,6 +453,17 @@ footer.site h3{color:#fff;margin-bottom:12px;font-size:16px}
 .pf-empty{color:var(--soft);padding:32px 0}
 @media(max-width:640px){.pf-grid{grid-template-columns:1fr}}
 
+.sf-strip{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:30px 32px;border-radius:22px;background:linear-gradient(135deg,var(--deep) 0%,var(--co2) 100%)}
+.sf-strip-art{width:70px;height:84px;flex:none}
+.sf-strip-body{flex:1;min-width:260px}
+.sf-strip-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.16);padding:4px 11px;border-radius:999px;margin-bottom:10px}
+.sf-strip-body h3{font-size:clamp(19px,2vw,23px);color:#fff;margin-bottom:8px;max-width:34ch}
+.sf-strip-body p{color:#c9d1ff;font-size:14.5px;line-height:1.55;max-width:58ch;margin-bottom:14px}
+.sf-strip .chips{margin:0}
+.sf-strip .chips span{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.22);font-size:13.5px;padding:7px 13px}
+.sf-strip .btn{flex:none}
+@media(max-width:640px){.sf-strip{padding:24px}.sf-strip .btn{width:100%}}
+
 .pf-soon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
 .pf-soon{position:relative;border-radius:20px;padding:26px 22px 24px;background:linear-gradient(165deg,var(--pale) 0%,#fff 62%);border:1.5px dashed var(--peri);overflow:hidden;transition:border-color .2s,transform .2s}
 .pf-soon::after{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(120px 90px at 88% -10%,rgba(255,90,122,.12),transparent 70%);pointer-events:none}
