@@ -240,7 +240,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
  f.addEventListener('submit',e=>{
   e.preventDefault();
   const miss=[...f.querySelectorAll('[required]')].filter(i=>!i.value.trim());
-  if(miss.length){err.textContent='Please fill in: '+miss.map(i=>(i.labels[0]&&i.labels[0].firstChild.textContent.trim())||i.name).join(', ');miss.forEach(i=>{i.style.borderColor='#d6284f';i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',err.id)});miss[0].focus();return}
+  if(miss.length){err.textContent='Please fill in: '+miss.map(i=>(i.labels[0]&&i.labels[0].textContent.trim().replace(/\s*\*$/,''))||i.name).join(', ');miss.forEach(i=>{i.style.borderColor='#d6284f';i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',err.id)});miss[0].focus();return}
   const em=f.querySelector('input[type=email]');
   if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){err.textContent='Enter an email address like name@company.com.';em.setAttribute('aria-invalid','true');em.setAttribute('aria-describedby',err.id);em.focus();return}
   err.textContent='';
@@ -264,6 +264,18 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
  });
  f.addEventListener('input',e=>{if(e.target.style){e.target.style.borderColor='';e.target.removeAttribute('aria-invalid')}});
 });
+
+/* portfolio: filter pills show/hide cards by tag */
+const pfGrid=document.getElementById('pf-grid');
+if(pfGrid){
+ const pills=[...document.querySelectorAll('.pf-pill')],cards=[...pfGrid.querySelectorAll('.pf-card')],empty=document.getElementById('pf-empty');
+ pills.forEach(p=>p.addEventListener('click',()=>{
+  pills.forEach(x=>x.classList.toggle('is-active',x===p));
+  const f=p.dataset.filter;let shown=0;
+  cards.forEach(c=>{const on=f==='all'||c.dataset.tags.split(',').includes(f);c.classList.toggle('is-hidden',!on);if(on)shown++});
+  if(empty)empty.hidden=shown>0;
+ }));
+}
 
 const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 }
