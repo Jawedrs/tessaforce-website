@@ -477,8 +477,10 @@ footer.site h3{color:#fff;margin-bottom:12px;font-size:16px}
 @media(max-width:640px){.pf-soon-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.pf-soon-grid{grid-template-columns:1fr}}
 
-.rd-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:620px}
-.rd-plan{border:1px solid var(--line);border-radius:20px;padding:28px 26px;background:#fff;text-align:center}
+.rd-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.rd-plan{position:relative;border:1px solid var(--line);border-radius:20px;padding:28px 26px;background:#fff;text-align:center}
+.rd-plan.hi{border-color:var(--co);box-shadow:0 20px 40px -28px rgba(13,22,80,.4)}
+.rd-badge{position:absolute;top:-13px;left:50%;translate:-50% 0;background:var(--acc);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;padding:5px 14px;border-radius:999px;white-space:nowrap}
 .rd-plan h3{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--soft);margin-bottom:10px}
 .rd-price{font-size:40px;font-weight:800;color:var(--ink);margin-bottom:4px}
 .rd-price span{font-size:16px;font-weight:600;color:var(--soft)}
