@@ -476,3 +476,11 @@ footer.site h3{color:#fff;margin-bottom:12px;font-size:16px}
 .pf-soon-body p{color:var(--soft);font-size:14px;line-height:1.5}
 @media(max-width:640px){.pf-soon-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.pf-soon-grid{grid-template-columns:1fr}}
+
+.rd-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:620px}
+.rd-plan{border:1px solid var(--line);border-radius:20px;padding:28px 26px;background:#fff;text-align:center}
+.rd-plan h3{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--soft);margin-bottom:10px}
+.rd-price{font-size:40px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.rd-price span{font-size:16px;font-weight:600;color:var(--soft)}
+.rd-plan>p:not(.rd-price){color:var(--soft);font-size:14px;margin-bottom:18px}
+.rd-plan .btn{width:100%}
