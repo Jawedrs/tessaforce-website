@@ -11,6 +11,7 @@
 
 .hero-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:start}
 .hero-split .formbox{color:var(--ink)}
+.deep .formbox{color:var(--ink)}
 .hero-split .formbox h2{margin:0 0 4px;font-size:22px}
 .hero-split .formbox .muted{margin:0 0 20px}
 .hero-split .formbox label{display:block;font-weight:600;font-size:14.5px;margin-top:14px}
