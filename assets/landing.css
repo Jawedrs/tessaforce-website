@@ -6,6 +6,12 @@
 .eyebrow{display:block;color:var(--acc);font-weight:800;font-size:14px;letter-spacing:.02em;margin:0 0 10px}
 .deep .eyebrow{color:#ffb3c2}
 
+/* site.css caps all h2 at max-width:22ch, which is meant for headings paired with a
+   lead paragraph beneath them. A long standalone section heading hits that cap early
+   and wraps into several short lines with a lot of empty space beside them. This class
+   widens just that heading so it wraps naturally to the available column width instead. */
+.head-wide{max-width:40ch}
+
 .urgency-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:14.5px;margin-bottom:22px}
 .urgency-badge svg{flex:none;width:16px;height:16px}
 
