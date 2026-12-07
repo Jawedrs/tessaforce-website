@@ -1,0 +1,49 @@
+/* Shared styles for single-service "lead" landing pages (e.g. wordpress-site-fix-upgrade.html).
+   Built on top of site.css's existing tokens/components (.hero, .cards, .steps, .faq, .formbox,
+   .grid2, .ticks, .btn) — this file only adds the handful of pieces those pages need that the
+   main design system doesn't already have. */
+
+.eyebrow{display:block;color:var(--acc);font-weight:800;font-size:14px;letter-spacing:.02em;margin:0 0 10px}
+.deep .eyebrow{color:#ffb3c2}
+
+.urgency-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:14.5px;margin-bottom:22px}
+.urgency-badge svg{flex:none;width:16px;height:16px}
+
+.hero-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:start}
+.hero-split .formbox{color:var(--ink)}
+.hero-split .formbox h2{margin:0 0 4px;font-size:22px}
+.hero-split .formbox .muted{margin:0 0 20px}
+.hero-split .formbox label{display:block;font-weight:600;font-size:14.5px;margin-top:14px}
+.hero-split .formbox label:first-of-type{margin-top:18px}
+.hero-split .formbox input,.hero-split .formbox select,.hero-split .formbox textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px;color:var(--ink);box-sizing:border-box}
+.hero-split .formbox textarea{min-height:76px;resize:vertical}
+.hero-split .formbox button{margin-top:18px;width:100%}
+.hero-split .formbox .hp{position:absolute;left:-9999px}
+.hero-split .formbox .fine{margin:12px 0 0;font-size:13px;color:var(--soft)}
+
+.stats-inline{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,40px);margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,.18)}
+.stats-inline div{min-width:120px}
+.stats-inline b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1;letter-spacing:-.02em}
+.stats-inline span{display:block;margin-top:6px;color:#c9d1ff;font-size:14.5px}
+
+.check-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:11px}
+.check-list li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.check-list li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--acc);-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="%23000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/12px no-repeat,#0000;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="%23000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/12px no-repeat}
+
+.php-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:var(--pale);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,28px)}
+.php-timeline>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;position:relative}
+.php-timeline>div.target{background:var(--co);border-color:var(--co);color:#fff}
+.php-timeline .lbl{font-size:12.5px;font-weight:800;letter-spacing:.03em;color:var(--soft)}
+.php-timeline>div.target .lbl{color:#c9d1ff}
+.php-timeline .ver{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1;margin:4px 0 10px;letter-spacing:-.02em}
+.php-timeline .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--pale);color:var(--ink);margin-bottom:8px}
+.php-timeline>div.target .tag{background:rgba(255,255,255,.2);color:#fff}
+.php-timeline p{margin:0;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.php-timeline>div.target p{color:#dbe2ff}
+.php-timeline .note{grid-column:1/-1;margin-top:4px;font-size:14.5px;color:var(--soft)}
+
+@media (max-width:860px){
+ .hero-split{grid-template-columns:minmax(0,1fr)}
+ .php-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .php-timeline .note{grid-column:1/-1}
+}
