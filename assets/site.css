@@ -424,6 +424,7 @@ footer.site h3{color:#fff;margin-bottom:12px;font-size:16px}
 .inc{display:flex;gap:14px;align-items:flex-start;background:#fff;padding:22px 24px}
 .inc-mark{flex:none;width:11px;height:10px;margin-top:8px;background:var(--co);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .inc p{font-size:16px;font-weight:600;line-height:1.4}
+.inc-desc{display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.5;margin-top:4px}
 @media(max-width:640px){.inc-grid{grid-template-columns:1fr}}
 
 .midcta{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;padding:28px 32px;border-radius:20px;background:var(--pale);border:1px solid var(--line)}
