@@ -27,9 +27,9 @@
 .kt{background:var(--pale);border:1px solid var(--line);border-radius:18px;padding:24px 28px 22px}
 .prose .kt h2{margin:0 0 8px;font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--co)}
 .kt ul{list-style:none;padding:0}
-.kt li{display:flex;gap:12px;font-size:17px;line-height:1.55;padding-left:0}
+.kt li{position:relative;font-size:17px;line-height:1.55;padding-left:22px}
 .kt li+li{margin-top:10px}
-.kt li::before{content:"";flex:none;width:10px;height:9px;margin-top:8px;background:var(--acc);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.kt li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:9px;background:var(--acc);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .prose ul.check{list-style:none;padding:0}
 .check li{position:relative;padding-left:36px}
 .check li::before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border:2px solid var(--co);border-radius:6px;background:#fff}
