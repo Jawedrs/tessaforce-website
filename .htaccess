@@ -1,3 +1,21 @@
 <Files "_mail-secrets.php">
 Require all denied
 </Files>
+
+# Blog URLs no longer use a "blog-" filename prefix (2026-12-08).
+# 301 redirects from the old URLs so existing links and search indexing carry over.
+Redirect 301 /blog-agentforce-pricing-explained.html /agentforce-pricing-explained.html
+Redirect 301 /blog-agentforce-readiness-checklist.html /agentforce-readiness-checklist.html
+Redirect 301 /blog-agentforce-vs-flow-apex.html /agentforce-vs-flow-apex.html
+Redirect 301 /blog-ai-pilot-to-production.html /ai-pilot-to-production.html
+Redirect 301 /blog-custom-shopify-app-vs-off-the-shelf.html /custom-shopify-app-vs-off-the-shelf.html
+Redirect 301 /blog-gutenberg-vs-page-builders.html /gutenberg-vs-page-builders.html
+Redirect 301 /blog-salesforce-developer-vs-freelancer-vs-agency.html /salesforce-developer-vs-freelancer-vs-agency.html
+Redirect 301 /blog-salesforce-integration-planning.html /salesforce-integration-planning.html
+Redirect 301 /blog-shopify-discount-types-explained.html /shopify-discount-types-explained.html
+Redirect 301 /blog-shopify-order-editing-api-explained.html /shopify-order-editing-api-explained.html
+Redirect 301 /blog-shopify-order-editing-apps-2026.html /shopify-order-editing-apps-2026.html
+Redirect 301 /blog-what-is-rag.html /what-is-rag.html
+Redirect 301 /blog-wordpress-abilities-api-explained.html /wordpress-abilities-api-explained.html
+Redirect 301 /blog-wordpress-form-plugins-2026.html /wordpress-form-plugins-2026.html
+Redirect 301 /blog-wordpress-php-end-of-life-2026.html /wordpress-php-end-of-life-2026.html
