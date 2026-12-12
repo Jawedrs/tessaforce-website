@@ -65,7 +65,7 @@
   var grid = document.getElementById('blog-grid');
   var pager = document.getElementById('blog-pager');
   if (!grid || !pager) return;
-  var cards = Array.prototype.slice.call(grid.querySelectorAll(':scope > a.pcard'));
+  var cards = Array.prototype.filter.call(grid.children, function(el){ return el.classList.contains('pcard'); });
   var perPage = 9;
   var pages = Math.ceil(cards.length / perPage);
   if (pages <= 1) { pager.remove(); return; }
@@ -74,7 +74,7 @@
   function render(){
     cards.forEach(function(card, i){
       var page = Math.floor(i / perPage) + 1;
-      card.style.display = (page === current) ? '' : 'none';
+      card.style.display = (page === current) ? 'flex' : 'none';
     });
     var html = '<button type="button" class="prev"' + (current === 1 ? ' disabled' : '') + ' aria-label="Previous page">&larr;</button><span class="pnum"></span><button type="button" class="next"' + (current === pages ? ' disabled' : '') + ' aria-label="Next page">&rarr;</button>';
     pager.innerHTML = html;
