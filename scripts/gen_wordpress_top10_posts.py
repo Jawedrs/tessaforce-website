@@ -183,22 +183,9 @@ body1 = '''<h2 id="disclosure">A quick disclosure</h2>
 <p>KoalaForms is our plugin. We are a software development company, we built it, and we are putting it first on our own blog. That is a conflict of interest, and the honest way to handle it is to say so plainly rather than pretend this is an independent ranking. The other nine plugins below are described as accurately as we could manage from their own listings and recent third-party comparisons, in no particular rank order relative to each other.</p>
 
 <h2 id="the-list">The ten plugins</h2>
-<ol class="steps s4 journey">
-<li><div class="card"><h3>1. KoalaForms (ours)</h3><p>Our own WordPress form plugin, built around describing a form in plain language and generating it from that description. See the <a href="koalaforms.html">KoalaForms product page</a> for what it actually does.</p></div></li>
-<li><div class="card"><h3>2. WPForms</h3><p>The most installed third-party form plugin in this list at 5+ million active installs, with a free Lite version and a large template library.</p></div></li>
-<li><div class="card"><h3>3. Gravity Forms</h3><p>Premium only, with no free version, priced from $59/year. Generally positioned for complex, multi-step forms and a wide add-on ecosystem.</p></div></li>
-<li><div class="card"><h3>4. Fluent Forms</h3><p>800,000+ active installs with a free version, generally positioned around speed and a large set of built-in templates.</p></div></li>
-</ol>
-<ol class="steps s4 journey">
-<li><div class="card"><h3>5. Formidable Forms</h3><p>300,000+ active installs with a free version, generally positioned for data-driven forms, calculators and front-end applications.</p></div></li>
-<li><div class="card"><h3>6. Forminator</h3><p>600,000+ active installs with a free version, built by WPMU DEV, covering contact, quiz and poll forms in one plugin.</p></div></li>
-<li><div class="card"><h3>7. Ninja Forms</h3><p>Long-established, with a free core and paid add-ons for the more advanced integrations and payment options.</p></div></li>
-<li><div class="card"><h3>8. Contact Form 7</h3><p>One of the longest-running WordPress form plugins, entirely free, and still a common lightweight baseline for a simple contact form.</p></div></li>
-</ol>
-<ol class="steps s4 journey">
-<li><div class="card"><h3>9. JetFormBuilder</h3><p>80,000+ active installs with a free version, part of the Crocoblock JetPlugins ecosystem, built around Gutenberg blocks.</p></div></li>
-<li><div class="card"><h3>10. MetForm</h3><p>500,000+ active installs with a free version, built specifically for Elementor sites.</p></div></li>
-</ol>
+<div class="plainlist"><h3>1. KoalaForms (ours)</h3><p>Our own WordPress form plugin, built around describing a form in plain language and generating it from that description. See the <a href="koalaforms.html">KoalaForms product page</a> for what it actually does.</p><h3>2. WPForms</h3><p>The most installed third-party form plugin in this list at 5+ million active installs, with a free Lite version and a large template library.</p><h3>3. Gravity Forms</h3><p>Premium only, with no free version, priced from $59/year. Generally positioned for complex, multi-step forms and a wide add-on ecosystem.</p><h3>4. Fluent Forms</h3><p>800,000+ active installs with a free version, generally positioned around speed and a large set of built-in templates.</p></div>
+<div class="plainlist"><h3>5. Formidable Forms</h3><p>300,000+ active installs with a free version, generally positioned for data-driven forms, calculators and front-end applications.</p><h3>6. Forminator</h3><p>600,000+ active installs with a free version, built by WPMU DEV, covering contact, quiz and poll forms in one plugin.</p><h3>7. Ninja Forms</h3><p>Long-established, with a free core and paid add-ons for the more advanced integrations and payment options.</p><h3>8. Contact Form 7</h3><p>One of the longest-running WordPress form plugins, entirely free, and still a common lightweight baseline for a simple contact form.</p></div>
+<div class="plainlist"><h3>9. JetFormBuilder</h3><p>80,000+ active installs with a free version, part of the Crocoblock JetPlugins ecosystem, built around Gutenberg blocks.</p><h3>10. MetForm</h3><p>500,000+ active installs with a free version, built specifically for Elementor sites.</p></div>
 <p>Install counts and version-checked dates above are from wbcomdesigns.com's comparison, current as of 6&nbsp;November 2026.</p>
 
 <h2 id="how-to-pick">How to actually pick one</h2>
@@ -245,22 +232,9 @@ body2 = '''<h2 id="four-jobs">The four different jobs an events plugin can do</h
 <p>"Events plugin" covers more ground than it sounds like. Before comparing specific plugins, it helps to know which of these you actually need: showing what's coming up on a calendar, selling tickets to a paid event, managing bookings or appointments, or running a recurring class or workshop schedule. Several plugins below do more than one of these, but they each have a clear strength.</p>
 
 <h2 id="the-list">The ten plugins</h2>
-<ol class="steps s4 journey">
-<li><div class="card"><h3>1. Sugar Calendar</h3><p>The most frequently recommended all-in-one pick across independent comparisons, combining calendar display, ticket sales and attendee tracking without stitching together separate plugins.</p></div></li>
-<li><div class="card"><h3>2. The Events Calendar</h3><p>Generally described as the most widely installed option, with the largest ecosystem of official add-ons (Events Calendar Pro, Event Tickets) for larger, more complex event sites.</p></div></li>
-<li><div class="card"><h3>3. Modern Events Calendar</h3><p>A versatile, design-flexible option combining layout customisation with booking and ticketing features in one plugin.</p></div></li>
-<li><div class="card"><h3>4. Events Manager</h3><p>An established, long-running plugin with a capable free core and built-in bookings, popular for venues that need recurring event listings.</p></div></li>
-</ol>
-<ol class="steps s4 journey">
-<li><div class="card"><h3>5. EventON</h3><p>Known for its native-feeling calendar display and visual event cards, generally positioned around design over heavy ticketing features.</p></div></li>
-<li><div class="card"><h3>6. My Calendar</h3><p>Built with accessibility as a core focus, a solid pick where WCAG compliance matters as much as the calendar itself.</p></div></li>
-<li><div class="card"><h3>7. Charitable Events</h3><p>Purpose-built for nonprofit event listings and fundraising, pairing event management with donation and campaign tools.</p></div></li>
-<li><div class="card"><h3>8. Event Espresso</h3><p>An established registration-and-ticketing plugin, generally suited to sites running multiple paid events with different ticket tiers.</p></div></li>
-</ol>
-<ol class="steps s4 journey">
-<li><div class="card"><h3>9. FooEvents</h3><p>Built specifically on top of WooCommerce, turning event tickets into WooCommerce products for stores that already sell other things.</p></div></li>
-<li><div class="card"><h3>10. WP Simple Booking Calendar</h3><p>A straightforward availability calendar, better suited to showing open dates for bookings than to listing a programme of events.</p></div></li>
-</ol>
+<div class="plainlist"><h3>1. Sugar Calendar</h3><p>The most frequently recommended all-in-one pick across independent comparisons, combining calendar display, ticket sales and attendee tracking without stitching together separate plugins.</p><h3>2. The Events Calendar</h3><p>Generally described as the most widely installed option, with the largest ecosystem of official add-ons (Events Calendar Pro, Event Tickets) for larger, more complex event sites.</p><h3>3. Modern Events Calendar</h3><p>A versatile, design-flexible option combining layout customisation with booking and ticketing features in one plugin.</p><h3>4. Events Manager</h3><p>An established, long-running plugin with a capable free core and built-in bookings, popular for venues that need recurring event listings.</p></div>
+<div class="plainlist"><h3>5. EventON</h3><p>Known for its native-feeling calendar display and visual event cards, generally positioned around design over heavy ticketing features.</p><h3>6. My Calendar</h3><p>Built with accessibility as a core focus, a solid pick where WCAG compliance matters as much as the calendar itself.</p><h3>7. Charitable Events</h3><p>Purpose-built for nonprofit event listings and fundraising, pairing event management with donation and campaign tools.</p><h3>8. Event Espresso</h3><p>An established registration-and-ticketing plugin, generally suited to sites running multiple paid events with different ticket tiers.</p></div>
+<div class="plainlist"><h3>9. FooEvents</h3><p>Built specifically on top of WooCommerce, turning event tickets into WooCommerce products for stores that already sell other things.</p><h3>10. WP Simple Booking Calendar</h3><p>A straightforward availability calendar, better suited to showing open dates for bookings than to listing a programme of events.</p></div>
 
 <h2 id="how-to-pick">How to actually pick one</h2>
 <p>Start from the job, not the name recognition. A simple "here's what's coming up" calendar needs far less than a full ticketing platform. A nonprofit running fundraising events has different needs from a WooCommerce store adding event tickets as one more product type. If you already run WooCommerce, that alone narrows the field considerably before feature lists matter.</p>
@@ -303,22 +277,9 @@ kt3 = [
     "For most new sites, the choice among the top few genuinely comes down to taste rather than a clear winner: GeneratePress for the leanest build, Kadence or Blocksy for richer block-based design controls, Astra for the widest template library.",
 ]
 body3 = '''<h2 id="the-list">The ten themes</h2>
-<ol class="steps s4 journey">
-<li><div class="card"><h3>1. Astra</h3><p>The highest-installed third-party theme in the WordPress directory, over 1 million active installs and a 4.9/5 rating, with the widest starter-template library of this list.</p></div></li>
-<li><div class="card"><h3>2. GeneratePress</h3><p>Intentionally minimal and fast out of the box, generally considered the speed and SEO favourite among developers and performance-focused builds.</p></div></li>
-<li><div class="card"><h3>3. Kadence</h3><p>500,000+ active installs with a 4.9/5 rating, praised for the most generous free tier and strong block-editor integration with a built-in header builder.</p></div></li>
-<li><div class="card"><h3>4. Blocksy</h3><p>300,000+ active installs with a 5/5 rating, a modern hybrid theme that blends classic customiser controls with block-editor flexibility.</p></div></li>
-</ol>
-<ol class="steps s4 journey">
-<li><div class="card"><h3>5. OceanWP</h3><p>Built with deep WooCommerce integration as its focus, a common pick for stores that want theme-level control over the shopping experience.</p></div></li>
-<li><div class="card"><h3>6. Neve</h3><p>Lightweight and free-first, popular for blogs and starter sites where a fast, no-frills foundation matters more than built-in design extras.</p></div></li>
-<li><div class="card"><h3>7. Divi 5</h3><p>Priced at $89/year, built around its own visual builder for maximum design freedom without code, at the cost of needing stronger hosting to keep load times competitive.</p></div></li>
-<li><div class="card"><h3>8. Hello Elementor / Hello Biz</h3><p>A deliberately minimal base theme meant to pair with the Elementor page builder, free, with almost no built-in styling of its own.</p></div></li>
-</ol>
-<ol class="steps s4 journey">
-<li><div class="card"><h3>9. Flatsome</h3><p>A premium theme built specifically for WooCommerce stores, commonly positioned as the specialised alternative to a general-purpose theme plus a store plugin.</p></div></li>
-<li><div class="card"><h3>10. Twenty Twenty-Five</h3><p>WordPress's own default theme: always free, zero configuration, and a reasonable baseline when you want nothing beyond what core WordPress ships with.</p></div></li>
-</ol>
+<div class="plainlist"><h3>1. Astra</h3><p>The highest-installed third-party theme in the WordPress directory, over 1 million active installs and a 4.9/5 rating, with the widest starter-template library of this list.</p><h3>2. GeneratePress</h3><p>Intentionally minimal and fast out of the box, generally considered the speed and SEO favourite among developers and performance-focused builds.</p><h3>3. Kadence</h3><p>500,000+ active installs with a 4.9/5 rating, praised for the most generous free tier and strong block-editor integration with a built-in header builder.</p><h3>4. Blocksy</h3><p>300,000+ active installs with a 5/5 rating, a modern hybrid theme that blends classic customiser controls with block-editor flexibility.</p></div>
+<div class="plainlist"><h3>5. OceanWP</h3><p>Built with deep WooCommerce integration as its focus, a common pick for stores that want theme-level control over the shopping experience.</p><h3>6. Neve</h3><p>Lightweight and free-first, popular for blogs and starter sites where a fast, no-frills foundation matters more than built-in design extras.</p><h3>7. Divi 5</h3><p>Priced at $89/year, built around its own visual builder for maximum design freedom without code, at the cost of needing stronger hosting to keep load times competitive.</p><h3>8. Hello Elementor / Hello Biz</h3><p>A deliberately minimal base theme meant to pair with the Elementor page builder, free, with almost no built-in styling of its own.</p></div>
+<div class="plainlist"><h3>9. Flatsome</h3><p>A premium theme built specifically for WooCommerce stores, commonly positioned as the specialised alternative to a general-purpose theme plus a store plugin.</p><h3>10. Twenty Twenty-Five</h3><p>WordPress's own default theme: always free, zero configuration, and a reasonable baseline when you want nothing beyond what core WordPress ships with.</p></div>
 
 <h2 id="how-to-pick">How to actually pick one</h2>
 <p>If in doubt, Astra, GeneratePress, Kadence or Blocksy will serve almost any new site well, and the choice among them really is mostly taste: GeneratePress for the leanest, fastest build; Kadence or Blocksy for richer block-based design controls out of the box; Astra for the widest library of ready-made starter templates. Specialise only once you have a specific need a general-purpose theme doesn't cover well &mdash; WooCommerce at scale (OceanWP, Flatsome), a visual-builder-first workflow (Divi), or an Elementor-first build (Hello Elementor).</p>
