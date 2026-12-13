@@ -183,6 +183,39 @@ if (!$sent) {
     $sent = @mail($TO, $subject, $parts[1] ?? $body, $fallbackHeaders);
 }
 
+// ---- confirmation email back to the applicant (job applications only) ----
+// Best-effort: the applicant's confirmation never affects whether we report
+// success for the main submission above.
+if ($sent && $kind === 'Job application') {
+    $role = field('role', 200);
+    $roleLine = $role !== '' ? " for $role" : '';
+    $confirmBody = "Hi $name,\n\n"
+        . "Thanks for applying$roleLine at TessaForce. We've received your application and CV, "
+        . "and will review it and reach out if it looks like a match.\n\n"
+        . "If you have any questions in the meantime, just reply to this email.\n\n"
+        . "— TessaForce\n";
+    $confirmSubject = 'We have received your application — TessaForce';
+    $confirmRaw = buildMessage($email, $TO, 'TessaForce', $TO, $confirmSubject, $confirmBody, null);
+    $confirmRaw = preg_replace('/\r\n|\r|\n/', "\r\n", $confirmRaw);
+
+    if (is_readable($cfgFile)) {
+        $cfg = include $cfgFile;
+        if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) {
+            $cfg['ehlo'] = $SITE_DOMAIN;
+            @sendViaSmtp($cfg, $email, $confirmRaw);
+        }
+    } else {
+        $parts = explode("\r\n\r\n", $confirmRaw, 2);
+        $headerLines = explode("\r\n", $parts[0]);
+        $fallbackHeaders = '';
+        foreach ($headerLines as $hl) {
+            if (stripos($hl, 'Subject:') === 0 || stripos($hl, 'To:') === 0) continue;
+            $fallbackHeaders .= $hl . "\r\n";
+        }
+        @mail($email, $confirmSubject, $parts[1] ?? $confirmBody, $fallbackHeaders);
+    }
+}
+
 if ($sent) {
     echo json_encode(['success' => true]);
 } else {
