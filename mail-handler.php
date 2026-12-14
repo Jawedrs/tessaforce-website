@@ -11,8 +11,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$TO = 'enquiry@tessaforce.com';
+$ENQUIRY_TO = 'enquiry@tessaforce.com';
+$HR_TO = 'hr@tessaforce.com';
 $SITE_DOMAIN = 'tessaforce.com';
+// SMTP always authenticates as whichever mailbox _mail-secrets.php names;
+// only the "To:" header and envelope recipient change per form kind below.
 
 function field($name, $max = 5000) {
     $v = isset($_POST[$name]) ? trim((string) $_POST[$name]) : '';
@@ -29,6 +32,11 @@ if (field('company_site') !== '') {
 $kind  = field('form_kind', 60);
 $name  = field('name', 200);
 $email = field('email', 200);
+
+// Job applications (careers.html and every job-*.html page) go to HR, not
+// the sales inbox. Everything else -- contact, hire-developers, the
+// WordPress fix/upgrade review form -- is a business enquiry.
+$TO = ($kind === 'Job application') ? $HR_TO : $ENQUIRY_TO;
 
 if ($name === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(422);
