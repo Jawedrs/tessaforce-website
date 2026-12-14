@@ -191,18 +191,28 @@ if (!$sent) {
     $sent = @mail($TO, $subject, $parts[1] ?? $body, $fallbackHeaders);
 }
 
-// ---- confirmation email back to the applicant (job applications only) ----
-// Best-effort: the applicant's confirmation never affects whether we report
+// ---- confirmation email back to the submitter (job applications and ----
+// ---- contact-form enquiries) ----
+// Best-effort: the submitter's confirmation never affects whether we report
 // success for the main submission above.
-if ($sent && $kind === 'Job application') {
-    $role = field('role', 200);
-    $roleLine = $role !== '' ? " for $role" : '';
-    $confirmBody = "Hi $name,\n\n"
-        . "Thanks for applying$roleLine at TessaForce. We've received your application and CV, "
-        . "and will review it and reach out if it looks like a match.\n\n"
-        . "If you have any questions in the meantime, just reply to this email.\n\n"
-        . "— TessaForce\n";
-    $confirmSubject = 'We have received your application — TessaForce';
+if ($sent && ($kind === 'Job application' || $kind === 'Contact enquiry')) {
+    if ($kind === 'Job application') {
+        $role = field('role', 200);
+        $roleLine = $role !== '' ? " for $role" : '';
+        $confirmBody = "Hi $name,\n\n"
+            . "Thanks for applying$roleLine at TessaForce. We've received your application and CV, "
+            . "and will review it and reach out if it looks like a match.\n\n"
+            . "If you have any questions in the meantime, just reply to this email.\n\n"
+            . "— TessaForce\n";
+        $confirmSubject = 'We have received your application — TessaForce';
+    } else {
+        $confirmBody = "Hi $name,\n\n"
+            . "Thanks for reaching out to TessaForce. We've received your message and will get back "
+            . "to you shortly.\n\n"
+            . "If you have any questions in the meantime, just reply to this email.\n\n"
+            . "— TessaForce\n";
+        $confirmSubject = 'We have received your message — TessaForce';
+    }
     $confirmRaw = buildMessage($email, $TO, 'TessaForce', $TO, $confirmSubject, $confirmBody, null);
     $confirmRaw = preg_replace('/\r\n|\r|\n/', "\r\n", $confirmRaw);
 
