@@ -35,7 +35,7 @@ ENTRIES = {
     "ui-ux-design.html": ("Have a specific screen or flow you're stuck on? Tell us about it.", "Get a quote", "#quote"),
     "web-development.html": ("Building something that doesn't fit neatly into WordPress or Shopify? Tell us what it is.", "Get a quote", "#quote"),
     "wordpress-development.html": ("Have a WordPress problem more specific than these? Tell us what's going on.", "Get a quote", "#quote"),
-    "contact.html": ("Prefer to skip the form? Call or email us directly and a consultant will get back to you the same way.", "Call +91-9782159840", "tel:+919782159840"),
+    "contact.html": ("Prefer to skip the form? Call or email us directly and a consultant will get back to you the same way.", "Email us", "mailto:enquiry@tessaforce.com"),
 }
 
 base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
