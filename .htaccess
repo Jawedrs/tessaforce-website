@@ -19,3 +19,9 @@ Redirect 301 /blog-what-is-rag.html /what-is-rag.html
 Redirect 301 /blog-wordpress-abilities-api-explained.html /wordpress-abilities-api-explained.html
 Redirect 301 /blog-wordpress-form-plugins-2026.html /wordpress-form-plugins-2026.html
 Redirect 301 /blog-wordpress-php-end-of-life-2026.html /wordpress-php-end-of-life-2026.html
+
+# Strip tracking parameters (utm_*) from URLs with a 301 to the clean address (2026-12-23).
+# Google Jobs links carry utm_ tags, which made search treat job pages as duplicates.
+RewriteEngine On
+RewriteCond %{QUERY_STRING} (^|&)utm_ [NC]
+RewriteRule ^(.*)$ /$1? [R=301,L]
