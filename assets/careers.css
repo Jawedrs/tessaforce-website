@@ -95,3 +95,5 @@ label .note{font-weight:400}
  .jd-side{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.job a:hover{transform:none}}
+
+.dtag.d-sm{background:#e7f6ee;color:#17663e}
